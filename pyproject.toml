@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "iwas-oracle"
+version = "1.0.0"
+description = "IWAS ORACLE — Intelligent Workflow Automation System. I WAS before I AM."
+authors = [{ name = "Daramola Olasupo", email = "daramola@iwas-oracle.ai" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+keywords = ["ai", "oracle", "preexistism", "agriculture", "africa", "automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "websockets>=13.0",
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "neo4j>=5.27.0",
+    "redis>=5.2.0",
+    "openai>=1.57.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.0",
+    "typer>=0.15.0",
+    "prometheus-fastapi-instrumentator>=7.0.0",
+]
+
+[project.scripts]
+# This is what makes "iwas-oracle" a real binary command
+iwas-oracle = "oracle.runtime.cli:main"
+
+[project.urls]
+Homepage = "https://iwas-oracle.ai"
+Repository = "https://github.com/drstone0007/iwas-oracle"
+Documentation = "https://github.com/drstone0007/iwas-oracle/blob/main/README.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oracle*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

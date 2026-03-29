@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+env/
+.eggs/
+
+# Environment — NEVER commit keys
+.env
+*.env.local
+*.env.production
+
+# Runtime data
+oracle_audit.db
+oracle_audit.db-shm
+oracle_audit.db-wal
+oracle_scheduler.json
+oracle.log
+*.log
+.oracle.pid
+
+# Docker / volumes
+.docker/
+data/
+logs/
+
+# LLM models — too large
+*.gguf
+*.bin
+*.safetensors
+models/
+
+# Neo4j
+import/
+plugins/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.spec
+build/
+dist/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
